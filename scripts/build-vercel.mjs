@@ -34,7 +34,6 @@ await writeFile(directory+'/api/prism.mjs',worker+adapter);
 for(const file of (await readdir('dist/public')).filter(file=>file!=='index.html'))await writeFile(directory+'/'+file,await readFile('dist/public/'+file));
 const pageRoutes=['','rivers','forecast','api','map','dashboard','officer','briefings','watch','widget','sources','ops','methodology','auth','reset-password','settings.connectors','settings.developer','alerts','privacy','terms','changelog','contact'];
 const config={version:2,functions:{'api/prism.mjs':{maxDuration:60}},rewrites:[
- {source:'/api/tiles/:path*',destination:'/api/prism?prism_path=/api/tiles/:path*'},
  {source:'/api/public/v1/:path*',destination:'/api/prism?prism_path=/api/public/v1/:path*'},
  {source:'/api/tiles/:path*',destination:'/api/prism?prism_path=/api/tiles/:path*'},
  {source:'/api/officer',destination:'/api/prism?prism_path=/api/officer'},
