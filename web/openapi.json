@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PRISM Public Evidence API",
-    "version": "0.9.0",
+    "version": "0.10.0",
     "description": "Principal public contracts for the existing PRISM monitoring pilot. Forecasts are model outputs, district centres are points, and risk remains UNASSESSED. No authentication is required for these read interfaces. Provider usage and commercial licensing terms apply."
   },
   "servers": [
@@ -684,6 +684,31 @@
           },
           "400": {
             "description": "Unknown or missing location"
+          }
+        }
+      }
+    },
+    "/api/public/v1/district-windows": {
+      "get": {
+        "summary": "Ten district centres per batch, three 72-hour precipitation forecasts with peak overlap and hourly data.",
+        "parameters": [
+          {
+            "name": "batch",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Check ok first. data contains reference points, grid, three models and three rolling days. Peak indices start at 0. Null indicates unavailable. All amounts in mm and times in UTC."
+          },
+          "400": {
+            "description": "Unknown or duplicate batch"
           }
         }
       }

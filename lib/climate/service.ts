@@ -5,10 +5,17 @@ import { locations, referenceLocations, locationFor } from './locations.ts';
 import { weather, flood, air, elevation, quakes, radar, space, solar, reports, connectors, unavailable,firms,eonet,openaq,power } from './connectors/feeds.ts';
 export async function snapshot(slug: string) { const location=locationFor(slug); if(!location)throw new Error('Unknown monitoring location');return pointSnapshot(location); }
 export async function pointSnapshot(location: {slug:string;name:string;province:string;lat:number;lon:number;profile:string}) { const args={lat:location.lat,lon:location.lon};const [w,f,a,e]=await Promise.all([weather.execute(args),flood.execute(args),air.execute(args),elevation.execute(args)]);return {location,weather:w,flood:f,air:a,elevation:e,risk:{level:'UNASSESSED',score:null,reason:'Calibrated local thresholds, slope and independent hazard evidence are not available. Missing inputs are never replaced with zero.'},generated_at:new Date().toISOString()}; }
-export async function overview(){ const rows=[]; // bounded concurrency protects provider budgets
+// Promise sharing only. Each connector retains its own freshness and failure policy.
+export function singleFlight<T>(run:()=>Promise<T>){
+ let pending:Promise<T>|undefined;
+ return ()=>pending??=(Promise.resolve().then(run).finally(()=>{pending=undefined;}));
+}
+export const overview=singleFlight(loadOverview);
+async function loadOverview(){ const rows=[]; // bounded concurrency protects provider budgets
  for(let i=0;i<referenceLocations.length;i+=4)rows.push(...await Promise.all(referenceLocations.slice(i,i+4).map(l=>pointSnapshot(l))));
  return { locations:rows,scope:'12 reference locations; not complete administrative district coverage',generated_at:new Date().toISOString(),warning:'Forecast models are not ground observations. PRISM does not issue official evacuation alerts.' }; }
-export async function sourceLedger(){return Promise.all([...connectors,nasaImagery].map(async c=>{const envelope=await c.execute(c.spec.id==='model-outlook'?{slug:'karachi'}:['airport-weather','open-meteo-weather','open-meteo-detail','open-meteo-flood','open-meteo-air','elevation','power','chirps','worldpop','osm'].includes(c.spec.id)?{lat:24.8607,lon:67.0011}:c.spec.id==='pmd-river-station'?{id:74}:{});return {health:c.health(),envelope};}));}
+export const sourceLedger=singleFlight(loadLedger);
+async function loadLedger(){return Promise.all([...connectors,nasaImagery].map(async c=>{const envelope=await c.execute(c.spec.id==='model-outlook'?{slug:'karachi'}:['airport-weather','open-meteo-weather','open-meteo-detail','open-meteo-flood','open-meteo-air','elevation','power','chirps','worldpop','osm'].includes(c.spec.id)?{lat:24.8607,lon:67.0011}:c.spec.id==='pmd-river-station'?{id:74}:{});return {health:c.health(),envelope};}));}
 export async function briefing(kind='national',slug='karachi'){
  if(!['national','regional','family','agriculture','officer'].includes(kind))throw new Error('Invalid briefing kind');
  const s=await snapshot(slug);

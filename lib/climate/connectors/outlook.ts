@@ -32,7 +32,8 @@ export function parseOutlook(raw:any,now=Date.now()){
      const a=arrays[k]?.slice(offset,offset+count);
      if(!a||a.some((x:number|null)=>x===null))return null;
      const value=op==='sum'?a.reduce((s:number,n:number)=>s+n,0):op==='max'?Math.max(...a):Math.min(...a);
-     return Math.round(value*10)/10;
+     // Keep precipitation precision for peak selection. Remove binary addition noise.
+     return op==='sum'?Number(value.toFixed(6)):Math.round(value*10)/10;
    }
    function windows(count:number){
      return Array.from({length:72/count},(_,i)=>{
@@ -47,7 +48,22 @@ export function parseOutlook(raw:any,now=Date.now()){
  });
  if(!models.some(m=>m.six_hour.some(w=>w.precipitation_mm!==null||w.high_c!==null||w.wind_max_kmh!==null)))
    throw new FeedError('NO_COVERAGE','No complete six-hour model windows');
- return {window_start:iso(0),window_end:iso(72),models,
+ const timing=Array.from({length:3},(_,d)=>{
+   const totals=models.map(m=>m.daily[d].precipitation_mm);
+   const complete=totals.filter(Number.isFinite).length;
+   const peaks=models.map(m=>{
+     const a=m.six_hour.slice(4*d,4*d+4).map(w=>w.precipitation_mm);
+     if(a.some(v=>v===null))return null;
+     const peak=Math.max(...a as number[]);
+     return peak===0?[]:a.flatMap((v,i)=>v===peak?[i]:[]);
+   });
+   const peak_overlap=complete===models.length&&peaks.every(p=>p?.length)
+     ?[0,1,2,3].filter(i=>peaks.every(p=>p!.includes(i))):null;
+   return {start:models[0].daily[d].start,end:models[0].daily[d].end,complete_models:complete,
+     peak_indices:peaks,common_peak_indices:peak_overlap,
+     status:complete<models.length?'INCOMPLETE':peak_overlap===null?'AT_LEAST_ONE_ZERO':peak_overlap.length?'SHARED_PEAK':'DIFFERENT_PEAKS'};
+ });
+ return {timing,window_start:iso(0),window_end:iso(72),models,
    note:'Grid point guidance from a shared distributor. Precipitation includes snow water equivalent. Temperature and wind use hourly samples ending each interval. Missing values remain null. Model spread is not a probability or an official warning.'};
 }
 
