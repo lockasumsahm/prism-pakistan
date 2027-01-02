@@ -1,6 +1,7 @@
 export const pageMetadata: Record<string, {title:string;description:string}> = {
  '/':{title:'Pakistan Climate Intelligence',description:'Traceable climate forecasts and environmental monitoring for Pakistan. Source provenance, reference-location coverage and explicit missing data.'},
  '/rivers':{title:'Official River Monitoring',description:'Explore PMD Flood Forecasting Division station reports, inflows, outflows, published thresholds and separately labelled forecasts.'},
+ '/newsroom':{title:'Pakistan weather briefing',description:'72-hour model comparison, Pakistan official advisories, nearby observations and regional event reports for journalists and the public.'},
  '/compare':{title:'Compare district forecasts',description:'Compare seven days of rain, temperature and gust forecasts for up to four locations in Pakistan.'},
  '/forecast':{title:'Detailed District Forecast',description:'Inspect seven-day hourly rainfall, temperature, humidity, wind and gust forecasts with provenance, missing-data coverage and downloadable reports.'},
  '/map':{title:'Live Atlas',description:'Explore NASA flood composites, satellite imagery, past radar and point model evidence across the Pakistan monitoring rectangle. Missing pixels do not establish safety.'},

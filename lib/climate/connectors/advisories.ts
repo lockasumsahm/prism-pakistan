@@ -21,7 +21,8 @@ export function parseNDMAIndex(html:string){
  return {advisories:unique,latest_published_date:unique[0].published_date,scope:'First page of the official national advisory index; not a complete historical or district-filtered warning feed.',note:'Publication dates have no supplied time of day. Open the official PDF to verify affected areas, instructions and validity. Older documents may have expired. Index availability and an absent district name never establish safety.'};
 }
 export class NDMAConnector extends BaseConnector<ReturnType<typeof parseNDMAIndex>>{
- constructor(transport:typeof fetch=fetch){super(ndmaSpec,{ttl:900000,timeout:10000,retries:0,threshold:5,cooldown:60000},transport);}
+ constructor(transport:typeof fetch=fetch){super(ndmaSpec,{ttl:300000,timeout:10000,retries:0,threshold:5,cooldown:60000},transport);}
  protected async load(){const response=await this.request(ndmaSpec.endpoint!,{headers:{Accept:'text/html'}});if(!/text\/html/i.test(response.headers.get('content-type')??''))throw new FeedError('INVALID_PAYLOAD','NDMA returned an unexpected content type');return {data:parseNDMAIndex(await response.text()),updated_at:null};}
 }
 export const ndma=new NDMAConnector();
+

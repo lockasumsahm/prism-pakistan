@@ -8,7 +8,7 @@ export async function pointSnapshot(location: {slug:string;name:string;province:
 export async function overview(){ const rows=[]; // bounded concurrency protects provider budgets
  for(let i=0;i<referenceLocations.length;i+=4)rows.push(...await Promise.all(referenceLocations.slice(i,i+4).map(l=>pointSnapshot(l))));
  return { locations:rows,scope:'12 reference locations; not complete administrative district coverage',generated_at:new Date().toISOString(),warning:'Forecast models are not ground observations. PRISM does not issue official evacuation alerts.' }; }
-export async function sourceLedger(){return Promise.all([...connectors,nasaImagery].map(async c=>{const envelope=await c.execute(['airport-weather','open-meteo-weather','open-meteo-detail','open-meteo-flood','open-meteo-air','elevation','power','chirps','worldpop','osm'].includes(c.spec.id)?{lat:24.8607,lon:67.0011}:c.spec.id==='pmd-river-station'?{id:74}:{});return {health:c.health(),envelope};}));}
+export async function sourceLedger(){return Promise.all([...connectors,nasaImagery].map(async c=>{const envelope=await c.execute(c.spec.id==='model-outlook'?{slug:'karachi'}:['airport-weather','open-meteo-weather','open-meteo-detail','open-meteo-flood','open-meteo-air','elevation','power','chirps','worldpop','osm'].includes(c.spec.id)?{lat:24.8607,lon:67.0011}:c.spec.id==='pmd-river-station'?{id:74}:{});return {health:c.health(),envelope};}));}
 export async function briefing(kind='national',slug='karachi'){
  if(!['national','regional','family','agriculture','officer'].includes(kind))throw new Error('Invalid briefing kind');
  const s=await snapshot(slug);
@@ -32,3 +32,4 @@ export async function coordinateSnapshot(lat:number,lon:number){
 }
 
 export async function communityContext(slug:string){const l=locationFor(slug);if(!l)throw new Error('Unknown monitoring location');const args={lat:l.lat,lon:l.lon};const [p,i]=await Promise.all([population.execute(args),infrastructure.execute(args)]);return {location:l,population:p,infrastructure:i,generated_at:new Date().toISOString(),note:'Both sources use a 0.01-degree query square. These are geographic context, not exposed people, safe routes or facility availability.'};}
+

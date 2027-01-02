@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PRISM Public Evidence API",
-    "version": "0.8.0",
+    "version": "0.9.0",
     "description": "Principal public contracts for the existing PRISM monitoring pilot. Forecasts are model outputs, district centres are points, and risk remains UNASSESSED. No authentication is required for these read interfaces. Provider usage and commercial licensing terms apply."
   },
   "servers": [
@@ -636,6 +636,54 @@
           },
           "400": {
             "description": "Invalid or duplicate locations"
+          }
+        }
+      }
+    },
+    "/api/public/v1/outlook": {
+      "get": {
+        "summary": "Three model forecasts in matched 6-hour and 24-hour windows over 72 hours. Missing metrics are null.",
+        "parameters": [
+          {
+            "name": "location",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "lahore"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Envelope with location, source and data.models or ok=false and data=null. UTC timestamps, precipitation in mm, temperature in Celsius, wind in km/h."
+          },
+          "400": {
+            "description": "Unknown or missing location"
+          }
+        }
+      }
+    },
+    "/api/public/v1/air-quality": {
+      "get": {
+        "summary": "CAMS point air quality estimate via Open-Meteo",
+        "parameters": [
+          {
+            "name": "location",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "lahore"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Location and evidence envelope with PM2.5 and PM10 in µg/m³ and US AQI or null data on failure."
+          },
+          "400": {
+            "description": "Unknown or missing location"
           }
         }
       }
