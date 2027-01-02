@@ -1,6 +1,6 @@
 {
   "schema": "prism-daily-v1",
-  "generated_at": "2027-01-01T08:31:15.083Z",
+  "generated_at": "2027-01-02T07:49:34.418Z",
   "scope": "Ten national/provincial/family/agricultural briefing selections; point evidence, not all-district warnings",
   "briefings": [
     {
@@ -17,15 +17,15 @@
       "sections": [
         {
           "title": "Executive Answer",
-          "text": "Pakistan reference locations: hazard status remains unassessed. 10/12 reference-location weather forecasts available. Highest next-24-hour forecast rainfall among these points: 2.6 mm. No count of warning or critical districts is produced because risk is unassessed."
+          "text": "Pakistan reference locations: hazard status remains unassessed. 12/12 reference-location weather forecasts available. Highest next-24-hour forecast rainfall among these points: 28.1 mm. No count of warning or critical districts is produced because risk is unassessed."
         },
         {
           "title": "Current Situation",
-          "text": "Model forecast valid 2027-01-01T08:00:00.000Z: temperature 25.0 °C, next 24-hour rainfall 0.0 mm."
+          "text": "Model forecast valid 2027-01-02T07:00:00.000Z: temperature 24.7 °C, next 24-hour rainfall 0.0 mm."
         },
         {
           "title": "What May Happen Next",
-          "text": "Modelled seven-day cumulative rainfall: 2.1 mm. This is a forecast, not an observed rainfall total."
+          "text": "Modelled seven-day cumulative rainfall: 0.0 mm. This is a forecast, not an observed rainfall total."
         },
         {
           "title": "Why It Matters",
@@ -41,21 +41,21 @@
         },
         {
           "title": "Verifiable Sources",
-          "text": "Open-Meteo Weather: retrieved 2027-01-01T08:31:03.009Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-01T08:31:03.299Z · CAMS · Open-Meteo Air: retrieved 2027-01-01T08:31:03.290Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-01T08:31:03.005Z"
+          "text": "Open-Meteo Weather: retrieved 2027-01-02T07:49:30.591Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-02T07:49:30.882Z · CAMS · Open-Meteo Air: retrieved 2027-01-02T07:49:30.883Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-02T07:49:30.582Z"
         }
       ],
       "evidence": [
         {
           "ok": true,
           "data": {
-            "temp_c": 25,
+            "temp_c": 24.7,
             "rain_past_24h_mm": 0,
             "past_rain_kind": "modelled",
             "soil_moisture": 0.082,
             "rain_next_24h_mm": 0,
-            "rain_next_7d_mm": 2.0999999999999996,
+            "rain_next_7d_mm": 0,
             "peak_hourly_next_48h_mm": 0,
-            "window_start": "2027-01-01T08:00:00.000Z",
+            "window_start": "2027-01-02T07:00:00.000Z",
             "precipitation_semantics": "Each hourly timestamp ends the preceding-hour accumulation"
           },
           "source": {
@@ -69,11 +69,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 114,
-            "updated_at": "2027-01-01T08:00:00.000Z",
-            "retrieved_at": "2027-01-01T08:31:03.009Z"
+            "latency_ms": 118,
+            "updated_at": "2027-01-02T07:00:00.000Z",
+            "retrieved_at": "2027-01-02T07:49:30.591Z"
           },
-          "trace_id": "dd3886be-ca63-4ea6-b33c-0d6a62d7ad4c",
+          "trace_id": "0900d043-5c2b-4326-be64-497d4445b87d",
           "cached": false,
           "error": null
         },
@@ -83,7 +83,7 @@
             "discharge_cms": 0,
             "peak_7d_cms": 0,
             "return_period": null,
-            "model_day": "2027-01-01",
+            "model_day": "2027-01-02",
             "model_grid": {
               "lat": 24.875,
               "lon": 67.02501
@@ -109,20 +109,20 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 1440,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 391,
+            "latency_ms": 397,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:03.299Z"
+            "retrieved_at": "2027-01-02T07:49:30.882Z"
           },
-          "trace_id": "a5d8e800-75fd-4f6d-994a-496d13c21324",
+          "trace_id": "68827ecf-9ea2-4b8a-a53c-bff5cd910d7e",
           "cached": false,
           "error": null
         },
         {
           "ok": true,
           "data": {
-            "pm25": 17.3,
-            "pm10": 18,
-            "us_aqi": 84
+            "pm25": 22.5,
+            "pm10": 22.9,
+            "us_aqi": 75
           },
           "source": {
             "id": "open-meteo-air",
@@ -135,11 +135,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 380,
-            "updated_at": "2027-01-01T08:00Z",
-            "retrieved_at": "2027-01-01T08:31:03.290Z"
+            "latency_ms": 393,
+            "updated_at": "2027-01-02T07:00Z",
+            "retrieved_at": "2027-01-02T07:49:30.883Z"
           },
-          "trace_id": "d4027623-7e71-458b-b4aa-5584f1dca9f1",
+          "trace_id": "7959f63b-3c9b-4323-8656-76e251e408d1",
           "cached": false,
           "error": null
         },
@@ -160,11 +160,11 @@
             "temporal_kind": "static",
             "stale_after_minutes": 525600,
             "license": "Provider terms; see linked source",
-            "latency_ms": 91,
+            "latency_ms": 89,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:03.005Z"
+            "retrieved_at": "2027-01-02T07:49:30.582Z"
           },
-          "trace_id": "7e48fd00-4dcd-4665-844d-22e8555d3c99",
+          "trace_id": "cf22f85f-ad42-4a23-9a2a-657b96df166d",
           "cached": false,
           "error": null
         }
@@ -175,7 +175,7 @@
         "total": 4,
         "meaning": "Connector availability, not hazard confidence"
       },
-      "generated_at": "2027-01-01T08:31:03.299Z",
+      "generated_at": "2027-01-02T07:49:30.883Z",
       "mode": "deterministic-evidence-brief",
       "archive_projection": "Summary measurements and full provenance retained; hourly/daily series omitted"
     },
@@ -197,11 +197,11 @@
         },
         {
           "title": "Current Situation",
-          "text": "Model forecast valid 2027-01-01T08:00:00.000Z: temperature 25.0 °C, next 24-hour rainfall 0.0 mm."
+          "text": "Model forecast valid 2027-01-02T07:00:00.000Z: temperature 24.7 °C, next 24-hour rainfall 0.0 mm."
         },
         {
           "title": "What May Happen Next",
-          "text": "Modelled seven-day cumulative rainfall: 2.1 mm. This is a forecast, not an observed rainfall total."
+          "text": "Modelled seven-day cumulative rainfall: 0.0 mm. This is a forecast, not an observed rainfall total."
         },
         {
           "title": "Why It Matters",
@@ -217,21 +217,21 @@
         },
         {
           "title": "Verifiable Sources",
-          "text": "Open-Meteo Weather: retrieved 2027-01-01T08:31:03.009Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-01T08:31:03.299Z · CAMS · Open-Meteo Air: retrieved 2027-01-01T08:31:03.290Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-01T08:31:03.005Z"
+          "text": "Open-Meteo Weather: retrieved 2027-01-02T07:49:30.591Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-02T07:49:30.882Z · CAMS · Open-Meteo Air: retrieved 2027-01-02T07:49:30.883Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-02T07:49:30.582Z"
         }
       ],
       "evidence": [
         {
           "ok": true,
           "data": {
-            "temp_c": 25,
+            "temp_c": 24.7,
             "rain_past_24h_mm": 0,
             "past_rain_kind": "modelled",
             "soil_moisture": 0.082,
             "rain_next_24h_mm": 0,
-            "rain_next_7d_mm": 2.0999999999999996,
+            "rain_next_7d_mm": 0,
             "peak_hourly_next_48h_mm": 0,
-            "window_start": "2027-01-01T08:00:00.000Z",
+            "window_start": "2027-01-02T07:00:00.000Z",
             "precipitation_semantics": "Each hourly timestamp ends the preceding-hour accumulation"
           },
           "source": {
@@ -245,11 +245,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 114,
-            "updated_at": "2027-01-01T08:00:00.000Z",
-            "retrieved_at": "2027-01-01T08:31:03.009Z"
+            "latency_ms": 118,
+            "updated_at": "2027-01-02T07:00:00.000Z",
+            "retrieved_at": "2027-01-02T07:49:30.591Z"
           },
-          "trace_id": "8587f64a-651e-4471-917a-c4a3d7a30666",
+          "trace_id": "bca732a0-7079-4b85-b14e-308e1e0aa109",
           "cached": true,
           "error": null
         },
@@ -259,7 +259,7 @@
             "discharge_cms": 0,
             "peak_7d_cms": 0,
             "return_period": null,
-            "model_day": "2027-01-01",
+            "model_day": "2027-01-02",
             "model_grid": {
               "lat": 24.875,
               "lon": 67.02501
@@ -285,20 +285,20 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 1440,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 391,
+            "latency_ms": 397,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:03.299Z"
+            "retrieved_at": "2027-01-02T07:49:30.882Z"
           },
-          "trace_id": "958d88b3-641e-45f5-88b6-6cce99b90193",
+          "trace_id": "faa46738-667e-4082-b825-d0424a1d2ba7",
           "cached": true,
           "error": null
         },
         {
           "ok": true,
           "data": {
-            "pm25": 17.3,
-            "pm10": 18,
-            "us_aqi": 84
+            "pm25": 22.5,
+            "pm10": 22.9,
+            "us_aqi": 75
           },
           "source": {
             "id": "open-meteo-air",
@@ -311,11 +311,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 380,
-            "updated_at": "2027-01-01T08:00Z",
-            "retrieved_at": "2027-01-01T08:31:03.290Z"
+            "latency_ms": 393,
+            "updated_at": "2027-01-02T07:00Z",
+            "retrieved_at": "2027-01-02T07:49:30.883Z"
           },
-          "trace_id": "64b7e946-4d2a-4b23-9b25-45ada0510735",
+          "trace_id": "eb73db31-9589-4c38-b30f-44dd6661af34",
           "cached": true,
           "error": null
         },
@@ -336,11 +336,11 @@
             "temporal_kind": "static",
             "stale_after_minutes": 525600,
             "license": "Provider terms; see linked source",
-            "latency_ms": 91,
+            "latency_ms": 89,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:03.005Z"
+            "retrieved_at": "2027-01-02T07:49:30.582Z"
           },
-          "trace_id": "b481c854-9bfa-4988-94b2-5f5903d4c0aa",
+          "trace_id": "29df0e79-f72f-41df-a71b-7e4cff2f52ea",
           "cached": true,
           "error": null
         }
@@ -351,7 +351,7 @@
         "total": 4,
         "meaning": "Connector availability, not hazard confidence"
       },
-      "generated_at": "2027-01-01T08:31:12.390Z",
+      "generated_at": "2027-01-02T07:49:32.277Z",
       "mode": "deterministic-evidence-brief",
       "archive_projection": "Summary measurements and full provenance retained; hourly/daily series omitted"
     },
@@ -372,15 +372,15 @@
       "sections": [
         {
           "title": "Executive Answer",
-          "text": "Punjab reference locations: hazard status remains unassessed. 2/2 reference-location weather forecasts available. Highest next-24-hour forecast rainfall among these points: 0.0 mm. No count of warning or critical districts is produced because risk is unassessed."
+          "text": "Punjab reference locations: hazard status remains unassessed. 2/2 reference-location weather forecasts available. Highest next-24-hour forecast rainfall among these points: 0.1 mm. No count of warning or critical districts is produced because risk is unassessed."
         },
         {
           "title": "Current Situation",
-          "text": "Model forecast valid 2027-01-01T08:00:00.000Z: temperature 16.7 °C, next 24-hour rainfall 0.0 mm."
+          "text": "Model forecast valid 2027-01-02T07:00:00.000Z: temperature 15.3 °C, next 24-hour rainfall 0.0 mm."
         },
         {
           "title": "What May Happen Next",
-          "text": "Modelled seven-day cumulative rainfall: 1.2 mm. This is a forecast, not an observed rainfall total."
+          "text": "Modelled seven-day cumulative rainfall: 0.0 mm. This is a forecast, not an observed rainfall total."
         },
         {
           "title": "Why It Matters",
@@ -396,21 +396,21 @@
         },
         {
           "title": "Verifiable Sources",
-          "text": "Open-Meteo Weather: retrieved 2027-01-01T08:31:13.548Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-01T08:31:13.583Z · CAMS · Open-Meteo Air: retrieved 2027-01-01T08:31:13.868Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-01T08:31:13.543Z"
+          "text": "Open-Meteo Weather: retrieved 2027-01-02T07:49:32.608Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-02T07:49:32.685Z · CAMS · Open-Meteo Air: retrieved 2027-01-02T07:49:32.686Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-02T07:49:32.605Z"
         }
       ],
       "evidence": [
         {
           "ok": true,
           "data": {
-            "temp_c": 16.7,
-            "rain_past_24h_mm": 0,
+            "temp_c": 15.3,
+            "rain_past_24h_mm": 0.1,
             "past_rain_kind": "modelled",
-            "soil_moisture": 0.352,
+            "soil_moisture": 0.319,
             "rain_next_24h_mm": 0,
-            "rain_next_7d_mm": 1.2,
+            "rain_next_7d_mm": 0,
             "peak_hourly_next_48h_mm": 0,
-            "window_start": "2027-01-01T08:00:00.000Z",
+            "window_start": "2027-01-02T07:00:00.000Z",
             "precipitation_semantics": "Each hourly timestamp ends the preceding-hour accumulation"
           },
           "source": {
@@ -424,21 +424,21 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 64,
-            "updated_at": "2027-01-01T08:00:00.000Z",
-            "retrieved_at": "2027-01-01T08:31:13.548Z"
+            "latency_ms": 21,
+            "updated_at": "2027-01-02T07:00:00.000Z",
+            "retrieved_at": "2027-01-02T07:49:32.608Z"
           },
-          "trace_id": "5f9862a0-f874-47fa-b532-ead805c281fe",
+          "trace_id": "3ce18ee8-fce6-4a6d-a6d5-b7ebee7b8089",
           "cached": false,
           "error": null
         },
         {
           "ok": true,
           "data": {
-            "discharge_cms": 0.06,
-            "peak_7d_cms": 0.07,
+            "discharge_cms": 0.05,
+            "peak_7d_cms": 0.09,
             "return_period": null,
-            "model_day": "2027-01-01",
+            "model_day": "2027-01-02",
             "model_grid": {
               "lat": 31.475006,
               "lon": 74.425
@@ -449,8 +449,8 @@
             },
             "all_zero": false,
             "update_cadence": "Daily provider model updates; not live gauge telemetry",
-            "change_24h_pct": -33.33333333333333,
-            "peak_change_pct": 16.666666666666682,
+            "change_24h_pct": -16.66666666666666,
+            "peak_change_pct": 79.99999999999999,
             "trend": "falling"
           },
           "source": {
@@ -464,20 +464,20 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 1440,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 99,
+            "latency_ms": 98,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:13.583Z"
+            "retrieved_at": "2027-01-02T07:49:32.685Z"
           },
-          "trace_id": "965e4bf6-d917-4989-86c5-34829f4aa775",
+          "trace_id": "a702c5f0-dc1a-4e91-962b-42482072b337",
           "cached": false,
           "error": null
         },
         {
           "ok": true,
           "data": {
-            "pm25": 65,
-            "pm10": 66.1,
-            "us_aqi": 190
+            "pm25": 119,
+            "pm10": 124.8,
+            "us_aqi": 194
           },
           "source": {
             "id": "open-meteo-air",
@@ -490,11 +490,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 384,
-            "updated_at": "2027-01-01T08:00Z",
-            "retrieved_at": "2027-01-01T08:31:13.868Z"
+            "latency_ms": 99,
+            "updated_at": "2027-01-02T07:00Z",
+            "retrieved_at": "2027-01-02T07:49:32.686Z"
           },
-          "trace_id": "c3466a90-5f66-48cb-97ff-d75ad5ab1ee8",
+          "trace_id": "33d606b6-c1c4-4c10-b1ea-b5e79f0b2c9c",
           "cached": false,
           "error": null
         },
@@ -515,11 +515,11 @@
             "temporal_kind": "static",
             "stale_after_minutes": 525600,
             "license": "Provider terms; see linked source",
-            "latency_ms": 58,
+            "latency_ms": 18,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:13.543Z"
+            "retrieved_at": "2027-01-02T07:49:32.605Z"
           },
-          "trace_id": "2e5390a6-adeb-4574-9307-b63376ea999c",
+          "trace_id": "756b42d3-1d1d-48c9-afe0-1075673b7adb",
           "cached": false,
           "error": null
         }
@@ -530,7 +530,7 @@
         "total": 4,
         "meaning": "Connector availability, not hazard confidence"
       },
-      "generated_at": "2027-01-01T08:31:13.868Z",
+      "generated_at": "2027-01-02T07:49:32.686Z",
       "mode": "deterministic-evidence-brief",
       "archive_projection": "Summary measurements and full provenance retained; hourly/daily series omitted"
     },
@@ -555,11 +555,11 @@
         },
         {
           "title": "Current Situation",
-          "text": "Model forecast valid 2027-01-01T08:00:00.000Z: temperature 15.6 °C, next 24-hour rainfall 0.0 mm."
+          "text": "Model forecast valid 2027-01-02T07:00:00.000Z: temperature 12.8 °C, next 24-hour rainfall 1.6 mm."
         },
         {
           "title": "What May Happen Next",
-          "text": "Modelled seven-day cumulative rainfall: 9.4 mm. This is a forecast, not an observed rainfall total."
+          "text": "Modelled seven-day cumulative rainfall: 2.5 mm. This is a forecast, not an observed rainfall total."
         },
         {
           "title": "Why It Matters",
@@ -575,21 +575,21 @@
         },
         {
           "title": "Verifiable Sources",
-          "text": "Open-Meteo Weather: retrieved 2027-01-01T08:31:14.085Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-01T08:31:14.163Z · CAMS · Open-Meteo Air: retrieved 2027-01-01T08:31:14.163Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-01T08:31:14.083Z"
+          "text": "Open-Meteo Weather: retrieved 2027-01-02T07:49:32.989Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-02T07:49:33.067Z · CAMS · Open-Meteo Air: retrieved 2027-01-02T07:49:33.068Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-02T07:49:32.988Z"
         }
       ],
       "evidence": [
         {
           "ok": true,
           "data": {
-            "temp_c": 15.6,
+            "temp_c": 12.8,
             "rain_past_24h_mm": 0,
             "past_rain_kind": "modelled",
-            "soil_moisture": 0.381,
-            "rain_next_24h_mm": 0,
-            "rain_next_7d_mm": 9.399999999999997,
-            "peak_hourly_next_48h_mm": 0.5,
-            "window_start": "2027-01-01T08:00:00.000Z",
+            "soil_moisture": 0.371,
+            "rain_next_24h_mm": 1.6,
+            "rain_next_7d_mm": 2.5000000000000004,
+            "peak_hourly_next_48h_mm": 0.4,
+            "window_start": "2027-01-02T07:00:00.000Z",
             "precipitation_semantics": "Each hourly timestamp ends the preceding-hour accumulation"
           },
           "source": {
@@ -603,21 +603,21 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 21,
-            "updated_at": "2027-01-01T08:00:00.000Z",
-            "retrieved_at": "2027-01-01T08:31:14.085Z"
+            "latency_ms": 19,
+            "updated_at": "2027-01-02T07:00:00.000Z",
+            "retrieved_at": "2027-01-02T07:49:32.989Z"
           },
-          "trace_id": "914e7315-cac8-4b6a-9ebe-76b481ab9c56",
+          "trace_id": "272634cc-87d0-4117-97c6-371ae4d6009d",
           "cached": false,
           "error": null
         },
         {
           "ok": true,
           "data": {
-            "discharge_cms": 0.19,
-            "peak_7d_cms": 1.17,
+            "discharge_cms": 0.12,
+            "peak_7d_cms": 0.8,
             "return_period": null,
-            "model_day": "2027-01-01",
+            "model_day": "2027-01-02",
             "model_grid": {
               "lat": 33.675003,
               "lon": 72.975006
@@ -628,8 +628,8 @@
             },
             "all_zero": false,
             "update_cadence": "Daily provider model updates; not live gauge telemetry",
-            "change_24h_pct": -38.70967741935484,
-            "peak_change_pct": 515.7894736842105,
+            "change_24h_pct": -36.8421052631579,
+            "peak_change_pct": 566.6666666666667,
             "trend": "falling"
           },
           "source": {
@@ -643,20 +643,20 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 1440,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 99,
+            "latency_ms": 97,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:14.163Z"
+            "retrieved_at": "2027-01-02T07:49:33.067Z"
           },
-          "trace_id": "1343362e-580f-4ec3-b5f7-4c7c6ac09af1",
+          "trace_id": "d95cf09a-623f-4473-8da1-2271afd0eb96",
           "cached": false,
           "error": null
         },
         {
           "ok": true,
           "data": {
-            "pm25": 35.4,
-            "pm10": 37.7,
-            "us_aqi": 154
+            "pm25": 62.6,
+            "pm10": 66.1,
+            "us_aqi": 150
           },
           "source": {
             "id": "open-meteo-air",
@@ -669,11 +669,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 99,
-            "updated_at": "2027-01-01T08:00Z",
-            "retrieved_at": "2027-01-01T08:31:14.163Z"
+            "latency_ms": 98,
+            "updated_at": "2027-01-02T07:00Z",
+            "retrieved_at": "2027-01-02T07:49:33.068Z"
           },
-          "trace_id": "df1b32dd-9909-48dd-b688-1e3f7c69065e",
+          "trace_id": "d507955f-88c6-4f54-bc8b-7b4ce7349781",
           "cached": false,
           "error": null
         },
@@ -696,9 +696,9 @@
             "license": "Provider terms; see linked source",
             "latency_ms": 18,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:14.083Z"
+            "retrieved_at": "2027-01-02T07:49:32.988Z"
           },
-          "trace_id": "f9b2096f-0f2a-4e3e-8bc0-912540e48fb7",
+          "trace_id": "97e9e4b7-ce7e-4d16-835c-0bd55e099a90",
           "cached": false,
           "error": null
         }
@@ -709,7 +709,7 @@
         "total": 4,
         "meaning": "Connector availability, not hazard confidence"
       },
-      "generated_at": "2027-01-01T08:31:14.163Z",
+      "generated_at": "2027-01-02T07:49:33.068Z",
       "mode": "deterministic-evidence-brief",
       "archive_projection": "Summary measurements and full provenance retained; hourly/daily series omitted"
     },
@@ -730,15 +730,15 @@
       "sections": [
         {
           "title": "Executive Answer",
-          "text": "Khyber Pakhtunkhwa reference locations: hazard status remains unassessed. 2/2 reference-location weather forecasts available. Highest next-24-hour forecast rainfall among these points: 0.1 mm. No count of warning or critical districts is produced because risk is unassessed."
+          "text": "Khyber Pakhtunkhwa reference locations: hazard status remains unassessed. 2/2 reference-location weather forecasts available. Highest next-24-hour forecast rainfall among these points: 28.1 mm. No count of warning or critical districts is produced because risk is unassessed."
         },
         {
           "title": "Current Situation",
-          "text": "Model forecast valid 2027-01-01T08:00:00.000Z: temperature 16.7 °C, next 24-hour rainfall 0.0 mm."
+          "text": "Model forecast valid 2027-01-02T07:00:00.000Z: temperature 13.8 °C, next 24-hour rainfall 1.7 mm."
         },
         {
           "title": "What May Happen Next",
-          "text": "Modelled seven-day cumulative rainfall: 1.0 mm. This is a forecast, not an observed rainfall total."
+          "text": "Modelled seven-day cumulative rainfall: 1.8 mm. This is a forecast, not an observed rainfall total."
         },
         {
           "title": "Why It Matters",
@@ -754,21 +754,21 @@
         },
         {
           "title": "Verifiable Sources",
-          "text": "Open-Meteo Weather: retrieved 2027-01-01T08:31:14.308Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-01T08:31:14.390Z · CAMS · Open-Meteo Air: retrieved 2027-01-01T08:31:14.388Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-01T08:31:14.307Z"
+          "text": "Open-Meteo Weather: retrieved 2027-01-02T07:49:33.302Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-02T07:49:33.382Z · CAMS · Open-Meteo Air: retrieved 2027-01-02T07:49:33.382Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-02T07:49:33.301Z"
         }
       ],
       "evidence": [
         {
           "ok": true,
           "data": {
-            "temp_c": 16.7,
+            "temp_c": 13.8,
             "rain_past_24h_mm": 0,
             "past_rain_kind": "modelled",
-            "soil_moisture": 0.371,
-            "rain_next_24h_mm": 0,
-            "rain_next_7d_mm": 0.9999999999999999,
-            "peak_hourly_next_48h_mm": 0.4,
-            "window_start": "2027-01-01T08:00:00.000Z",
+            "soil_moisture": 0.366,
+            "rain_next_24h_mm": 1.7000000000000002,
+            "rain_next_7d_mm": 1.8000000000000003,
+            "peak_hourly_next_48h_mm": 0.7,
+            "window_start": "2027-01-02T07:00:00.000Z",
             "precipitation_semantics": "Each hourly timestamp ends the preceding-hour accumulation"
           },
           "source": {
@@ -782,21 +782,21 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 20,
-            "updated_at": "2027-01-01T08:00:00.000Z",
-            "retrieved_at": "2027-01-01T08:31:14.308Z"
+            "latency_ms": 19,
+            "updated_at": "2027-01-02T07:00:00.000Z",
+            "retrieved_at": "2027-01-02T07:49:33.302Z"
           },
-          "trace_id": "6b57e1ab-1332-4d88-9def-009f8e6c318a",
+          "trace_id": "647681ac-334d-4004-8f48-fbf069947d1c",
           "cached": false,
           "error": null
         },
         {
           "ok": true,
           "data": {
-            "discharge_cms": 0.02,
+            "discharge_cms": 0.01,
             "peak_7d_cms": 0.02,
             "return_period": null,
-            "model_day": "2027-01-01",
+            "model_day": "2027-01-02",
             "model_grid": {
               "lat": 33.925003,
               "lon": 71.625015
@@ -807,9 +807,9 @@
             },
             "all_zero": false,
             "update_cadence": "Daily provider model updates; not live gauge telemetry",
-            "change_24h_pct": 0,
-            "peak_change_pct": 0,
-            "trend": "steady"
+            "change_24h_pct": -50,
+            "peak_change_pct": 100,
+            "trend": "falling"
           },
           "source": {
             "id": "open-meteo-flood",
@@ -822,20 +822,20 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 1440,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 101,
+            "latency_ms": 98,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:14.390Z"
+            "retrieved_at": "2027-01-02T07:49:33.382Z"
           },
-          "trace_id": "261a35c6-3813-4223-b00c-a96c76a6c7b2",
+          "trace_id": "19262b8d-34b5-442c-a65d-ac45a02499b5",
           "cached": false,
           "error": null
         },
         {
           "ok": true,
           "data": {
-            "pm25": 21.2,
-            "pm10": 25.5,
-            "us_aqi": 132
+            "pm25": 63.8,
+            "pm10": 68.7,
+            "us_aqi": 149
           },
           "source": {
             "id": "open-meteo-air",
@@ -848,11 +848,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 99,
-            "updated_at": "2027-01-01T08:00Z",
-            "retrieved_at": "2027-01-01T08:31:14.388Z"
+            "latency_ms": 98,
+            "updated_at": "2027-01-02T07:00Z",
+            "retrieved_at": "2027-01-02T07:49:33.382Z"
           },
-          "trace_id": "b8768700-b913-4f13-845b-b7251e225be0",
+          "trace_id": "5909fc16-7330-48f4-9c9e-88e6f1aeb536",
           "cached": false,
           "error": null
         },
@@ -873,11 +873,11 @@
             "temporal_kind": "static",
             "stale_after_minutes": 525600,
             "license": "Provider terms; see linked source",
-            "latency_ms": 18,
+            "latency_ms": 17,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:14.307Z"
+            "retrieved_at": "2027-01-02T07:49:33.301Z"
           },
-          "trace_id": "e2af815d-0262-4bd2-8602-4e611de0c814",
+          "trace_id": "513c71b2-3fcf-45a0-8370-3efa5a2de47a",
           "cached": false,
           "error": null
         }
@@ -888,7 +888,7 @@
         "total": 4,
         "meaning": "Connector availability, not hazard confidence"
       },
-      "generated_at": "2027-01-01T08:31:14.390Z",
+      "generated_at": "2027-01-02T07:49:33.382Z",
       "mode": "deterministic-evidence-brief",
       "archive_projection": "Summary measurements and full provenance retained; hourly/daily series omitted"
     },
@@ -909,15 +909,15 @@
       "sections": [
         {
           "title": "Executive Answer",
-          "text": "Balochistan reference locations: hazard status remains unassessed. 2/2 reference-location weather forecasts available. Highest next-24-hour forecast rainfall among these points: 2.6 mm. No count of warning or critical districts is produced because risk is unassessed."
+          "text": "Balochistan reference locations: hazard status remains unassessed. 2/2 reference-location weather forecasts available. Highest next-24-hour forecast rainfall among these points: 8.5 mm. No count of warning or critical districts is produced because risk is unassessed."
         },
         {
           "title": "Current Situation",
-          "text": "Model forecast valid 2027-01-01T08:00:00.000Z: temperature 7.0 °C, next 24-hour rainfall 1.8 mm."
+          "text": "Model forecast valid 2027-01-02T07:00:00.000Z: temperature 5.0 °C, next 24-hour rainfall 7.5 mm."
         },
         {
           "title": "What May Happen Next",
-          "text": "Modelled seven-day cumulative rainfall: 6.2 mm. This is a forecast, not an observed rainfall total."
+          "text": "Modelled seven-day cumulative rainfall: 8.4 mm. This is a forecast, not an observed rainfall total."
         },
         {
           "title": "Why It Matters",
@@ -933,21 +933,21 @@
         },
         {
           "title": "Verifiable Sources",
-          "text": "Open-Meteo Weather: retrieved 2027-01-01T08:31:14.557Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-01T08:31:14.636Z · CAMS · Open-Meteo Air: retrieved 2027-01-01T08:31:14.637Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-01T08:31:14.555Z"
+          "text": "Open-Meteo Weather: retrieved 2027-01-02T07:49:33.596Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-02T07:49:33.675Z · CAMS · Open-Meteo Air: retrieved 2027-01-02T07:49:33.676Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-02T07:49:33.595Z"
         }
       ],
       "evidence": [
         {
           "ok": true,
           "data": {
-            "temp_c": 7,
-            "rain_past_24h_mm": 0,
+            "temp_c": 5,
+            "rain_past_24h_mm": 1.6,
             "past_rain_kind": "modelled",
-            "soil_moisture": 0.307,
-            "rain_next_24h_mm": 1.8000000000000003,
-            "rain_next_7d_mm": 6.2,
-            "peak_hourly_next_48h_mm": 0.9,
-            "window_start": "2027-01-01T08:00:00.000Z",
+            "soil_moisture": 0.321,
+            "rain_next_24h_mm": 7.500000000000001,
+            "rain_next_7d_mm": 8.4,
+            "peak_hourly_next_48h_mm": 2.9,
+            "window_start": "2027-01-02T07:00:00.000Z",
             "precipitation_semantics": "Each hourly timestamp ends the preceding-hour accumulation"
           },
           "source": {
@@ -961,11 +961,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 21,
-            "updated_at": "2027-01-01T08:00:00.000Z",
-            "retrieved_at": "2027-01-01T08:31:14.557Z"
+            "latency_ms": 19,
+            "updated_at": "2027-01-02T07:00:00.000Z",
+            "retrieved_at": "2027-01-02T07:49:33.596Z"
           },
-          "trace_id": "2cc89315-4bff-4165-a221-1946b6b76d55",
+          "trace_id": "86cd4d28-26b6-44d5-8b22-c5f49514c18c",
           "cached": false,
           "error": null
         },
@@ -975,7 +975,7 @@
             "discharge_cms": 0,
             "peak_7d_cms": 0,
             "return_period": null,
-            "model_day": "2027-01-01",
+            "model_day": "2027-01-02",
             "model_grid": {
               "lat": 30.125,
               "lon": 67.07501
@@ -1001,20 +1001,20 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 1440,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 99,
+            "latency_ms": 97,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:14.636Z"
+            "retrieved_at": "2027-01-02T07:49:33.675Z"
           },
-          "trace_id": "aed54270-f9d7-425f-8ca3-338fed1a465c",
+          "trace_id": "69a83872-8ecd-4877-820a-a0f975c59ca9",
           "cached": false,
           "error": null
         },
         {
           "ok": true,
           "data": {
-            "pm25": 12.5,
-            "pm10": 24.3,
-            "us_aqi": 88
+            "pm25": 13.4,
+            "pm10": 26.5,
+            "us_aqi": 76
           },
           "source": {
             "id": "open-meteo-air",
@@ -1027,11 +1027,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 100,
-            "updated_at": "2027-01-01T08:00Z",
-            "retrieved_at": "2027-01-01T08:31:14.637Z"
+            "latency_ms": 98,
+            "updated_at": "2027-01-02T07:00Z",
+            "retrieved_at": "2027-01-02T07:49:33.676Z"
           },
-          "trace_id": "2cf055b3-37db-4aa3-97bd-070f72e2b77e",
+          "trace_id": "75a1a407-cd7f-4c8f-840d-3105c8afc477",
           "cached": false,
           "error": null
         },
@@ -1052,11 +1052,11 @@
             "temporal_kind": "static",
             "stale_after_minutes": 525600,
             "license": "Provider terms; see linked source",
-            "latency_ms": 18,
+            "latency_ms": 17,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:14.555Z"
+            "retrieved_at": "2027-01-02T07:49:33.595Z"
           },
-          "trace_id": "e9983849-ce3b-4767-bba7-e431d212387a",
+          "trace_id": "49802d84-add7-421d-93c6-323024139576",
           "cached": false,
           "error": null
         }
@@ -1067,7 +1067,7 @@
         "total": 4,
         "meaning": "Connector availability, not hazard confidence"
       },
-      "generated_at": "2027-01-01T08:31:14.637Z",
+      "generated_at": "2027-01-02T07:49:33.676Z",
       "mode": "deterministic-evidence-brief",
       "archive_projection": "Summary measurements and full provenance retained; hourly/daily series omitted"
     },
@@ -1092,11 +1092,11 @@
         },
         {
           "title": "Current Situation",
-          "text": "Model forecast valid 2027-01-01T08:00:00.000Z: temperature -1.2 °C, next 24-hour rainfall 0.0 mm."
+          "text": "Model forecast valid 2027-01-02T07:00:00.000Z: temperature 0.5 °C, next 24-hour rainfall 7.0 mm."
         },
         {
           "title": "What May Happen Next",
-          "text": "Modelled seven-day cumulative rainfall: 47.3 mm. This is a forecast, not an observed rainfall total."
+          "text": "Modelled seven-day cumulative rainfall: 60.2 mm. This is a forecast, not an observed rainfall total."
         },
         {
           "title": "Why It Matters",
@@ -1112,21 +1112,21 @@
         },
         {
           "title": "Verifiable Sources",
-          "text": "Open-Meteo Weather: retrieved 2027-01-01T08:31:14.698Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-01T08:31:14.778Z · CAMS · Open-Meteo Air: retrieved 2027-01-01T08:31:14.777Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-01T08:31:14.697Z"
+          "text": "Open-Meteo Weather: retrieved 2027-01-02T07:49:33.795Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-02T07:49:33.875Z · CAMS · Open-Meteo Air: retrieved 2027-01-02T07:49:33.875Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-02T07:49:33.794Z"
         }
       ],
       "evidence": [
         {
           "ok": true,
           "data": {
-            "temp_c": -1.2,
-            "rain_past_24h_mm": 1.4000000000000001,
+            "temp_c": 0.5,
+            "rain_past_24h_mm": 0,
             "past_rain_kind": "modelled",
-            "soil_moisture": 0.38,
-            "rain_next_24h_mm": 0,
-            "rain_next_7d_mm": 47.30000000000004,
-            "peak_hourly_next_48h_mm": 2.5,
-            "window_start": "2027-01-01T08:00:00.000Z",
+            "soil_moisture": 0.384,
+            "rain_next_24h_mm": 7,
+            "rain_next_7d_mm": 60.20000000000004,
+            "peak_hourly_next_48h_mm": 2.7,
+            "window_start": "2027-01-02T07:00:00.000Z",
             "precipitation_semantics": "Each hourly timestamp ends the preceding-hour accumulation"
           },
           "source": {
@@ -1140,11 +1140,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 20,
-            "updated_at": "2027-01-01T08:00:00.000Z",
-            "retrieved_at": "2027-01-01T08:31:14.698Z"
+            "latency_ms": 19,
+            "updated_at": "2027-01-02T07:00:00.000Z",
+            "retrieved_at": "2027-01-02T07:49:33.795Z"
           },
-          "trace_id": "6d38d907-2262-4567-9158-0981a6fbc133",
+          "trace_id": "49b32b22-b389-466c-a234-73f9dee946dc",
           "cached": false,
           "error": null
         },
@@ -1154,7 +1154,7 @@
             "discharge_cms": 0.06,
             "peak_7d_cms": 0.06,
             "return_period": null,
-            "model_day": "2027-01-01",
+            "model_day": "2027-01-02",
             "model_grid": {
               "lat": 35.975006,
               "lon": 74.52501
@@ -1182,18 +1182,18 @@
             "license": "CC BY 4.0; free API subject to non-commercial limits",
             "latency_ms": 99,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:14.778Z"
+            "retrieved_at": "2027-01-02T07:49:33.875Z"
           },
-          "trace_id": "e352962b-85d2-4241-bfb2-e6dff08b2624",
+          "trace_id": "10bed7ad-d56e-490e-b128-0820e1069a99",
           "cached": false,
           "error": null
         },
         {
           "ok": true,
           "data": {
-            "pm25": 7.1,
-            "pm10": 8.6,
-            "us_aqi": 56
+            "pm25": 9.5,
+            "pm10": 12.9,
+            "us_aqi": 61
           },
           "source": {
             "id": "open-meteo-air",
@@ -1206,11 +1206,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 98,
-            "updated_at": "2027-01-01T08:00Z",
-            "retrieved_at": "2027-01-01T08:31:14.777Z"
+            "latency_ms": 99,
+            "updated_at": "2027-01-02T07:00Z",
+            "retrieved_at": "2027-01-02T07:49:33.875Z"
           },
-          "trace_id": "5135814e-c474-470a-a769-9a0d6a69fd05",
+          "trace_id": "517e12dc-6917-4e01-a9db-bd1d19f7b966",
           "cached": false,
           "error": null
         },
@@ -1231,11 +1231,11 @@
             "temporal_kind": "static",
             "stale_after_minutes": 525600,
             "license": "Provider terms; see linked source",
-            "latency_ms": 18,
+            "latency_ms": 17,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:14.697Z"
+            "retrieved_at": "2027-01-02T07:49:33.794Z"
           },
-          "trace_id": "ac871aff-8ef4-4ee8-922e-7b65f217a854",
+          "trace_id": "f8543616-9127-4e04-a39b-6ab6e42ce86c",
           "cached": false,
           "error": null
         }
@@ -1246,7 +1246,7 @@
         "total": 4,
         "meaning": "Connector availability, not hazard confidence"
       },
-      "generated_at": "2027-01-01T08:31:14.778Z",
+      "generated_at": "2027-01-02T07:49:33.875Z",
       "mode": "deterministic-evidence-brief",
       "archive_projection": "Summary measurements and full provenance retained; hourly/daily series omitted"
     },
@@ -1271,11 +1271,11 @@
         },
         {
           "title": "Current Situation",
-          "text": "Model forecast valid 2027-01-01T08:00:00.000Z: temperature 13.6 °C, next 24-hour rainfall 0.2 mm."
+          "text": "Model forecast valid 2027-01-02T07:00:00.000Z: temperature 9.1 °C, next 24-hour rainfall 11.7 mm."
         },
         {
           "title": "What May Happen Next",
-          "text": "Modelled seven-day cumulative rainfall: 33.4 mm. This is a forecast, not an observed rainfall total."
+          "text": "Modelled seven-day cumulative rainfall: 31.7 mm. This is a forecast, not an observed rainfall total."
         },
         {
           "title": "Why It Matters",
@@ -1291,21 +1291,21 @@
         },
         {
           "title": "Verifiable Sources",
-          "text": "Open-Meteo Weather: retrieved 2027-01-01T08:31:14.835Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-01T08:31:14.913Z · CAMS · Open-Meteo Air: retrieved 2027-01-01T08:31:14.914Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-01T08:31:14.833Z"
+          "text": "Open-Meteo Weather: retrieved 2027-01-02T07:49:33.996Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-02T07:49:34.076Z · CAMS · Open-Meteo Air: retrieved 2027-01-02T07:49:34.076Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-02T07:49:33.995Z"
         }
       ],
       "evidence": [
         {
           "ok": true,
           "data": {
-            "temp_c": 13.6,
-            "rain_past_24h_mm": 0,
+            "temp_c": 9.1,
+            "rain_past_24h_mm": 0.1,
             "past_rain_kind": "modelled",
-            "soil_moisture": 0.471,
-            "rain_next_24h_mm": 0.2,
-            "rain_next_7d_mm": 33.40000000000002,
-            "peak_hourly_next_48h_mm": 2.1,
-            "window_start": "2027-01-01T08:00:00.000Z",
+            "soil_moisture": 0.465,
+            "rain_next_24h_mm": 11.699999999999998,
+            "rain_next_7d_mm": 31.699999999999992,
+            "peak_hourly_next_48h_mm": 2.4,
+            "window_start": "2027-01-02T07:00:00.000Z",
             "precipitation_semantics": "Each hourly timestamp ends the preceding-hour accumulation"
           },
           "source": {
@@ -1319,11 +1319,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 20,
-            "updated_at": "2027-01-01T08:00:00.000Z",
-            "retrieved_at": "2027-01-01T08:31:14.835Z"
+            "latency_ms": 19,
+            "updated_at": "2027-01-02T07:00:00.000Z",
+            "retrieved_at": "2027-01-02T07:49:33.996Z"
           },
-          "trace_id": "dc502acc-348a-4b7e-82e2-13cbc133c0cd",
+          "trace_id": "6e0a8e85-cfc2-4102-aa82-846abcc0c04a",
           "cached": false,
           "error": null
         },
@@ -1333,7 +1333,7 @@
             "discharge_cms": 0.02,
             "peak_7d_cms": 0.02,
             "return_period": null,
-            "model_day": "2027-01-01",
+            "model_day": "2027-01-02",
             "model_grid": {
               "lat": 34.325005,
               "lon": 73.57501
@@ -1359,20 +1359,20 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 1440,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 98,
+            "latency_ms": 99,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:14.913Z"
+            "retrieved_at": "2027-01-02T07:49:34.076Z"
           },
-          "trace_id": "7c123d4c-938c-45de-afee-e4429413f06a",
+          "trace_id": "04070715-a90a-4817-b8d2-7558cacea4a5",
           "cached": false,
           "error": null
         },
         {
           "ok": true,
           "data": {
-            "pm25": 6.4,
-            "pm10": 9.5,
-            "us_aqi": 99
+            "pm25": 35.6,
+            "pm10": 40.9,
+            "us_aqi": 102
           },
           "source": {
             "id": "open-meteo-air",
@@ -1386,10 +1386,10 @@
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
             "latency_ms": 99,
-            "updated_at": "2027-01-01T08:00Z",
-            "retrieved_at": "2027-01-01T08:31:14.914Z"
+            "updated_at": "2027-01-02T07:00Z",
+            "retrieved_at": "2027-01-02T07:49:34.076Z"
           },
-          "trace_id": "ab8a2b64-54d2-43ab-8d46-b84001f9e744",
+          "trace_id": "d1fe701e-96ef-4c18-b477-5b48f639004e",
           "cached": false,
           "error": null
         },
@@ -1410,11 +1410,11 @@
             "temporal_kind": "static",
             "stale_after_minutes": 525600,
             "license": "Provider terms; see linked source",
-            "latency_ms": 18,
+            "latency_ms": 17,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:14.833Z"
+            "retrieved_at": "2027-01-02T07:49:33.995Z"
           },
-          "trace_id": "de0dc390-25c8-44f7-a406-d173125e5d7f",
+          "trace_id": "8c005659-22a3-47d7-a4bd-fecba2863d32",
           "cached": false,
           "error": null
         }
@@ -1425,7 +1425,7 @@
         "total": 4,
         "meaning": "Connector availability, not hazard confidence"
       },
-      "generated_at": "2027-01-01T08:31:14.914Z",
+      "generated_at": "2027-01-02T07:49:34.076Z",
       "mode": "deterministic-evidence-brief",
       "archive_projection": "Summary measurements and full provenance retained; hourly/daily series omitted"
     },
@@ -1443,15 +1443,15 @@
       "sections": [
         {
           "title": "Executive Answer",
-          "text": "Karachi: hazard status remains unassessed. Modelled PM2.5 17.3 µg/m³; US AQI 84. Road waterlogging, visibility and route safety are not assessed."
+          "text": "Karachi: hazard status remains unassessed. Modelled PM2.5 22.5 µg/m³; US AQI 75. Road waterlogging, visibility and route safety are not assessed."
         },
         {
           "title": "Current Situation",
-          "text": "Model forecast valid 2027-01-01T08:00:00.000Z: temperature 25.0 °C, next 24-hour rainfall 0.0 mm."
+          "text": "Model forecast valid 2027-01-02T07:00:00.000Z: temperature 24.7 °C, next 24-hour rainfall 0.0 mm."
         },
         {
           "title": "What May Happen Next",
-          "text": "Modelled seven-day cumulative rainfall: 2.1 mm. This is a forecast, not an observed rainfall total."
+          "text": "Modelled seven-day cumulative rainfall: 0.0 mm. This is a forecast, not an observed rainfall total."
         },
         {
           "title": "Why It Matters",
@@ -1467,21 +1467,21 @@
         },
         {
           "title": "Verifiable Sources",
-          "text": "Open-Meteo Weather: retrieved 2027-01-01T08:31:03.009Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-01T08:31:03.299Z · CAMS · Open-Meteo Air: retrieved 2027-01-01T08:31:03.290Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-01T08:31:03.005Z"
+          "text": "Open-Meteo Weather: retrieved 2027-01-02T07:49:30.591Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-02T07:49:30.882Z · CAMS · Open-Meteo Air: retrieved 2027-01-02T07:49:30.883Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-02T07:49:30.582Z"
         }
       ],
       "evidence": [
         {
           "ok": true,
           "data": {
-            "temp_c": 25,
+            "temp_c": 24.7,
             "rain_past_24h_mm": 0,
             "past_rain_kind": "modelled",
             "soil_moisture": 0.082,
             "rain_next_24h_mm": 0,
-            "rain_next_7d_mm": 2.0999999999999996,
+            "rain_next_7d_mm": 0,
             "peak_hourly_next_48h_mm": 0,
-            "window_start": "2027-01-01T08:00:00.000Z",
+            "window_start": "2027-01-02T07:00:00.000Z",
             "precipitation_semantics": "Each hourly timestamp ends the preceding-hour accumulation"
           },
           "source": {
@@ -1495,11 +1495,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 114,
-            "updated_at": "2027-01-01T08:00:00.000Z",
-            "retrieved_at": "2027-01-01T08:31:03.009Z"
+            "latency_ms": 118,
+            "updated_at": "2027-01-02T07:00:00.000Z",
+            "retrieved_at": "2027-01-02T07:49:30.591Z"
           },
-          "trace_id": "d3ef2184-b468-4959-912e-c429015131f2",
+          "trace_id": "b3045363-2acd-4b9a-b7f9-d141cad0ba16",
           "cached": true,
           "error": null
         },
@@ -1509,7 +1509,7 @@
             "discharge_cms": 0,
             "peak_7d_cms": 0,
             "return_period": null,
-            "model_day": "2027-01-01",
+            "model_day": "2027-01-02",
             "model_grid": {
               "lat": 24.875,
               "lon": 67.02501
@@ -1535,20 +1535,20 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 1440,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 391,
+            "latency_ms": 397,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:03.299Z"
+            "retrieved_at": "2027-01-02T07:49:30.882Z"
           },
-          "trace_id": "ed2f8385-4e64-47e4-9e03-5c00b6868002",
+          "trace_id": "1956b293-c06b-4cda-97fe-d24048f66e5e",
           "cached": true,
           "error": null
         },
         {
           "ok": true,
           "data": {
-            "pm25": 17.3,
-            "pm10": 18,
-            "us_aqi": 84
+            "pm25": 22.5,
+            "pm10": 22.9,
+            "us_aqi": 75
           },
           "source": {
             "id": "open-meteo-air",
@@ -1561,11 +1561,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 380,
-            "updated_at": "2027-01-01T08:00Z",
-            "retrieved_at": "2027-01-01T08:31:03.290Z"
+            "latency_ms": 393,
+            "updated_at": "2027-01-02T07:00Z",
+            "retrieved_at": "2027-01-02T07:49:30.883Z"
           },
-          "trace_id": "c06df9d4-23fb-4ab9-90fd-a5a09ea154c4",
+          "trace_id": "2863307b-5306-4e5c-b549-6f4d864310af",
           "cached": true,
           "error": null
         },
@@ -1586,11 +1586,11 @@
             "temporal_kind": "static",
             "stale_after_minutes": 525600,
             "license": "Provider terms; see linked source",
-            "latency_ms": 91,
+            "latency_ms": 89,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:03.005Z"
+            "retrieved_at": "2027-01-02T07:49:30.582Z"
           },
-          "trace_id": "f46c2d0f-17da-4cee-9fd6-b8693475ece2",
+          "trace_id": "83bfd7c5-a7d4-4d8f-bbdc-71906f4a45cf",
           "cached": true,
           "error": null
         }
@@ -1601,7 +1601,7 @@
         "total": 4,
         "meaning": "Connector availability, not hazard confidence"
       },
-      "generated_at": "2027-01-01T08:31:14.941Z",
+      "generated_at": "2027-01-02T07:49:34.182Z",
       "mode": "deterministic-evidence-brief",
       "archive_projection": "Summary measurements and full provenance retained; hourly/daily series omitted"
     },
@@ -1626,7 +1626,7 @@
         },
         {
           "title": "Current Situation",
-          "text": "Model forecast valid 2027-01-01T08:00:00.000Z: temperature 22.6 °C, next 24-hour rainfall 0.0 mm."
+          "text": "Model forecast valid 2027-01-02T07:00:00.000Z: temperature 16.4 °C, next 24-hour rainfall 0.0 mm."
         },
         {
           "title": "What May Happen Next",
@@ -1646,21 +1646,21 @@
         },
         {
           "title": "Verifiable Sources",
-          "text": "Open-Meteo Weather: retrieved 2027-01-01T08:31:14.996Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-01T08:31:15.075Z · CAMS · Open-Meteo Air: retrieved 2027-01-01T08:31:15.075Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-01T08:31:14.995Z"
+          "text": "Open-Meteo Weather: retrieved 2027-01-02T07:49:34.298Z · GloFAS · Open-Meteo Flood: retrieved 2027-01-02T07:49:34.377Z · CAMS · Open-Meteo Air: retrieved 2027-01-02T07:49:34.378Z · Copernicus DEM · Open-Meteo: retrieved 2027-01-02T07:49:34.297Z"
         }
       ],
       "evidence": [
         {
           "ok": true,
           "data": {
-            "temp_c": 22.6,
+            "temp_c": 16.4,
             "rain_past_24h_mm": 0,
             "past_rain_kind": "modelled",
             "soil_moisture": 0.046,
             "rain_next_24h_mm": 0,
             "rain_next_7d_mm": 0,
             "peak_hourly_next_48h_mm": 0,
-            "window_start": "2027-01-01T08:00:00.000Z",
+            "window_start": "2027-01-02T07:00:00.000Z",
             "precipitation_semantics": "Each hourly timestamp ends the preceding-hour accumulation"
           },
           "source": {
@@ -1674,11 +1674,11 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 20,
-            "updated_at": "2027-01-01T08:00:00.000Z",
-            "retrieved_at": "2027-01-01T08:31:14.996Z"
+            "latency_ms": 19,
+            "updated_at": "2027-01-02T07:00:00.000Z",
+            "retrieved_at": "2027-01-02T07:49:34.298Z"
           },
-          "trace_id": "823b09dc-4191-4fd3-898c-21e5cf0ac793",
+          "trace_id": "6d7da7b2-f2bf-4d8d-975a-a5e735e4baa9",
           "cached": false,
           "error": null
         },
@@ -1688,7 +1688,7 @@
             "discharge_cms": 0,
             "peak_7d_cms": 0,
             "return_period": null,
-            "model_day": "2027-01-01",
+            "model_day": "2027-01-02",
             "model_grid": {
               "lat": 27.525002,
               "lon": 69.07501
@@ -1714,20 +1714,20 @@
             "temporal_kind": "forecast",
             "stale_after_minutes": 1440,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
-            "latency_ms": 99,
+            "latency_ms": 98,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:15.075Z"
+            "retrieved_at": "2027-01-02T07:49:34.377Z"
           },
-          "trace_id": "76598254-7dce-46f9-93be-60fc0ed8aa31",
+          "trace_id": "11f85a70-38fb-456d-ad7b-bddbe9aa3685",
           "cached": false,
           "error": null
         },
         {
           "ok": true,
           "data": {
-            "pm25": 27.5,
-            "pm10": 28.1,
-            "us_aqi": 113
+            "pm25": 47.8,
+            "pm10": 48.2,
+            "us_aqi": 125
           },
           "source": {
             "id": "open-meteo-air",
@@ -1741,10 +1741,10 @@
             "stale_after_minutes": 90,
             "license": "CC BY 4.0; free API subject to non-commercial limits",
             "latency_ms": 99,
-            "updated_at": "2027-01-01T08:00Z",
-            "retrieved_at": "2027-01-01T08:31:15.075Z"
+            "updated_at": "2027-01-02T07:00Z",
+            "retrieved_at": "2027-01-02T07:49:34.378Z"
           },
-          "trace_id": "b8b43f1e-456a-4cb4-a009-a86634c19471",
+          "trace_id": "edd368d7-869e-4b9f-8052-5a99456a313a",
           "cached": false,
           "error": null
         },
@@ -1765,11 +1765,11 @@
             "temporal_kind": "static",
             "stale_after_minutes": 525600,
             "license": "Provider terms; see linked source",
-            "latency_ms": 19,
+            "latency_ms": 18,
             "updated_at": null,
-            "retrieved_at": "2027-01-01T08:31:14.995Z"
+            "retrieved_at": "2027-01-02T07:49:34.297Z"
           },
-          "trace_id": "50518be7-8d57-47c7-b200-49d0be038368",
+          "trace_id": "d9a23a34-4f06-44eb-ba5b-6c818a84d78e",
           "cached": false,
           "error": null
         }
@@ -1780,7 +1780,7 @@
         "total": 4,
         "meaning": "Connector availability, not hazard confidence"
       },
-      "generated_at": "2027-01-01T08:31:15.075Z",
+      "generated_at": "2027-01-02T07:49:34.378Z",
       "mode": "deterministic-evidence-brief",
       "archive_projection": "Summary measurements and full provenance retained; hourly/daily series omitted"
     }
