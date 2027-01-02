@@ -29,7 +29,7 @@ export class LiveAtlas {
   const enabled=k=>root.querySelector(`[data-map-toggle="${k}"]`).checked;const opacity=Number(root.querySelector('[data-map-opacity]').value);const date=root.querySelector('[data-satellite-date]').value;const messages=[];
   for(const key of ['truecolor','flood']){if(!enabled(key))continue;const meta=this.imagery?.ok?this.imagery.data.layers.find(l=>l.key===key):null;if(!meta){messages.push(`NASA ${key} unavailable: ${this.imagery?.error?.code??'request failed'}`);continue;}const requested=key==='flood'?date:meta.latest_date;if(!requested)continue;
    const layer=this.L.tileLayer(`/api/tiles/${key}/${requested}/{z}/{x}/{y}.${key==='truecolor'?'jpg':'png'}`,{maxNativeZoom:meta.max_zoom,maxZoom:12,opacity,pane:key==='flood'?'flood':'tilePane',attribution:'NASA GIBS / LANCE',updateWhenIdle:true,keepBuffer:1});
-   layer.on('tileerror',()=>this.status(`NASA ${key} tile unavailable for ${requested}; missing imagery does not mean no flood.`));layer.addTo(this.map);this.layers.push(layer);messages.push(`NASA ${key} · ${requested} UTC`);
+   layer.on('tileerror',()=>this.status(`NASA ${key} tile unavailable for ${requested}; missing imagery does not mean no flood.`));layer.addTo(this.map);this.layers.push(layer);messages.push(`NASA ${key} · ${requested} UTC${meta.historical||requested!==meta.latest_date?" · ARCHIVE":""}`);
   }
   if(enabled('radar')){if(this.radar?.ok){this.frameIndex=Math.min(this.frameIndex,this.radar.data.frames.length-1);const frame=this.radar.data.frames[this.frameIndex];this.radarLayer=this.L.tileLayer(`/api/tiles/radar/${frame.time}/{z}/{x}/{y}.png`,{maxNativeZoom:7,maxZoom:12,opacity,pane:'flood',attribution:'RainViewer',updateWhenIdle:true,keepBuffer:1});this.radarLayer.on('tileerror',()=>this.status('Radar tile unavailable. Local coverage is not guaranteed.'));this.radarLayer.addTo(this.map);this.layers.push(this.radarLayer);this.updateRadar();messages.push('Past radar · coverage varies');}else messages.push(`Radar offline: ${this.radar?.error?.code??'request failed'}`);}
   this.status(messages.join(' · ')||'Basemap · click anywhere in Pakistan to inspect model telemetry');
@@ -39,4 +39,5 @@ export class LiveAtlas {
  getView(){const root=this.root();return this.map?{center:this.map.getCenter(),zoom:this.map.getZoom(),controls:{flood:root.querySelector('[data-map-toggle="flood"]').checked,truecolor:root.querySelector('[data-map-toggle="truecolor"]').checked,radar:root.querySelector('[data-map-toggle="radar"]').checked,date:root.querySelector('[data-satellite-date]').value,opacity:root.querySelector('[data-map-opacity]').value}}:this.view;}
  destroy(){this.disposed=true;clearInterval(this.timer);this.map?.remove();}
 }
+
 

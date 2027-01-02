@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PRISM Public Evidence API",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "description": "Principal public contracts for the existing PRISM monitoring pilot. Forecasts are model outputs, district centres are points, and risk remains UNASSESSED. No authentication is required for these read interfaces. Provider usage and commercial licensing terms apply."
   },
   "servers": [
@@ -514,7 +514,7 @@
     "/api/public/v1/solar-weather": {
       "get": {
         "summary": "NOAA GOES one-minute solar X-ray observations",
-        "description": "Latest unflagged observation per wavelength band; original observation time, corrected and observed flux in W/m\u00b2, satellite identity and provenance. Global solar context, not a local hazard warning.",
+        "description": "Latest unflagged observation per wavelength band; original observation time, corrected and observed flux in W/m², satellite identity and provenance. Global solar context, not a local hazard warning.",
         "responses": {
           "200": {
             "description": "Connector envelope; inspect ok, error and source timestamps."
@@ -601,6 +601,41 @@
           },
           "400": {
             "description": "Invalid location or station identifier"
+          }
+        }
+      }
+    },
+    "/api/public/v1/compare": {
+      "get": {
+        "summary": "Compare aligned seven-day point forecasts. Inspect each row for missing data.",
+        "parameters": [
+          {
+            "name": "places",
+            "in": "query",
+            "required": true,
+            "style": "form",
+            "explode": false,
+            "schema": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 2,
+              "maxItems": 4,
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              "lahore",
+              "karachi"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rows in request order with location, source, trace_id, seven windows or null, and error."
+          },
+          "400": {
+            "description": "Invalid or duplicate locations"
           }
         }
       }

@@ -10,17 +10,22 @@ export function domainLatest(xml:string):string {
  if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw new FeedError('INVALID_PAYLOAD','XML entities are not permitted');
  const domain=xml.match(/<(?:\w+:)?Domain\b[^>]*>([^<]+)<\/(?:\w+:)?Domain>/)?.[1];
  if(!domain)throw new FeedError('NO_COVERAGE','NASA returned no published imagery domain');
- const dates=[...domain.matchAll(/\d{4}-\d{2}-\d{2}/g)].map(m=>m[0]).filter(d=>Number.isFinite(Date.parse(d))&&d<=new Date().toISOString().slice(0,10));
+ const dates=[...domain.matchAll(/\d{4}-\d{2}-\d{2}/g)].map(m=>m[0]).filter(d=>Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d&&d<=new Date().toISOString().slice(0,10));
  if(!dates.length)throw new FeedError('NO_COVERAGE','No valid published imagery dates');return dates.sort().at(-1)!;
 }
-export class NasaImageryConnector extends BaseConnector<{layers:{key:string;title:string;latest_date:string;max_zoom:number}[];legend:{label:string;color:string}[];limitations:string}> {
+export class NasaImageryConnector extends BaseConnector<{layers:{key:string;title:string;latest_date:string;historical:boolean;max_zoom:number}[];legend:{label:string;color:string}[];limitations:string}> {
  constructor(){super(nasaSpec);}
  protected async load(){
-  const layers=await Promise.all(Object.entries(nasaLayers).map(async([key,l])=>{
-   const end=new Date().toISOString().slice(0,10),start=new Date(Date.now()-14*86400000).toISOString().slice(0,10);
+  const results=await Promise.allSettled(Object.entries(nasaLayers).map(async([key,l])=>{
+   const end=new Date().toISOString().slice(0,10),start=new Date(Date.now()-180*86400000).toISOString().slice(0,10);
    const url=`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi?SERVICE=WMTS&REQUEST=DescribeDomains&VERSION=1.0.0&LAYER=${l.id}&TILEMATRIXSET=${l.matrix}&TIME=${start}/${end}`;
-   const xml=await(await this.request(url,{headers:{Accept:'application/xml'}})).text();return {key,title:l.title,latest_date:domainLatest(xml),max_zoom:l.maxZoom};
-  }));return {updated_at:null,data:{layers,legend:[{label:'Surface water',color:'#32d2f5'},{label:'Recurring flood',color:'#ffff00'},{label:'Detected flood',color:'#fa1e24'},{label:'Insufficient data',color:'#afafaf'}],limitations:'Dates are published global imagery domains, not local acquisition time. Three-day composites may lag and contain cloud/shadow artifacts. Imagery cannot confirm safety, water depth, flood boundaries or population impacts.'}};
+   const xml=await(await this.request(url,{headers:{Accept:'application/xml'}})).text();const latest_date=domainLatest(xml);
+   return {key,title:l.title,latest_date,historical:Date.now()-Date.parse(latest_date)>86400000,max_zoom:l.maxZoom};
+   }));
+  const layers=results.flatMap(r=>r.status==='fulfilled'?[r.value]:[]);
+  if(!layers.length)throw (results[0] as PromiseRejectedResult).reason;
+  const missing_layers=Object.keys(nasaLayers).filter(k=>!layers.some(l=>l.key===k));
+  return {updated_at:null,data:{layers,missing_layers,legend:[{label:'Surface water',color:'#32d2f5'},{label:'Recurring flood',color:'#ffff00'},{label:'Detected flood',color:'#fa1e24'},{label:'Insufficient data',color:'#afafaf'}],limitations:'Dates are published global imagery domains, not local acquisition time. Three-day composites may lag and contain cloud/shadow artifacts. Imagery cannot confirm safety, water depth, flood boundaries or population impacts.'}};
  }
 }
 export const nasaImagery=new NasaImageryConnector();
@@ -78,10 +83,11 @@ export class SatellitePointConnector extends BaseConnector<{lat:number;lon:numbe
  constructor(){super({...nasaSpec,id:'nasa-flood-pixel',name:'NASA MODIS displayed flood pixel',methodology:'Nearest displayed pixel in the NASA GIBS three-day MODIS flood visualization at zoom 9, decoded against the NASA colour map. Visualization sampling is not scientific raster analysis or a hazard prediction.'});}
  protected async load(a:Record<string,unknown>){
   const lat=numeric(a.lat,'latitude'),lon=numeric(a.lon,'longitude');if(lat<23.5||lat>37.5||lon<60.5||lon>78)throw new FeedError('INVALID_COORDINATES','Outside the monitoring rectangle');
-  const metadata=await nasaImagery.execute();if(!metadata.ok)throw new FeedError(metadata.error.code,metadata.error.message);const date=metadata.data.layers.find(l=>l.key==='flood')!.latest_date;
+  const metadata=await nasaImagery.execute();if(!metadata.ok)throw new FeedError(metadata.error.code,metadata.error.message);const date=metadata.data.layers.find(l=>l.key==='flood')?.latest_date;if(!date)throw new FeedError('NO_COVERAGE','NASA flood layer unavailable');
   const worldX=(lon+180)/360*512*256,worldY=(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*512*256;
   const tile=await imageryTiles.execute({layer:'flood',date,z:9,x:Math.floor(worldX/256),y:Math.floor(worldY/256)});if(!tile.ok)throw new FeedError(tile.error.code,tile.error.message);
-  const rgba=await pngPixel(tile.data.bytes,Math.floor(worldX)%256,Math.floor(worldY)%256);return {updated_at:null,data:{lat,lon,date,rgba,classification:floodPixelClass(rgba),method:'Nearest displayed visualization pixel; NASA colour-map lookup',limitations:'Three-day composite, subject to clouds, shadows and processing artifacts. Transparent pixels conflate no-water and no-data classes. Not a verified flood boundary, water depth, district risk score or safe-road assessment.'}};
+  const rgba=await pngPixel(tile.data.bytes,Math.floor(worldX)%256,Math.floor(worldY)%256);return {updated_at:null,data:{lat,lon,date,historical:Date.now()-Date.parse(date)>86400000,rgba,classification:floodPixelClass(rgba),method:'Nearest displayed visualization pixel; NASA colour-map lookup',limitations:'Three-day composite, subject to clouds, shadows and processing artifacts. Transparent pixels conflate no-water and no-data classes. Not a verified flood boundary, water depth, district risk score or safe-road assessment.'}};
  }
 }
 export const satellitePoint=new SatellitePointConnector();
+

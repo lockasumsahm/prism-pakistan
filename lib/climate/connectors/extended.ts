@@ -30,7 +30,7 @@ export class GdacsConnector extends BaseConnector<{events:ReturnType<typeof pars
   return {updated_at:partition.updated_at,data:{events:partition.events,archive:partition.archive,scope:'GDACS country attribution: Pakistan; event points need not lie inside Pakistan',complete,window:{start,end},archive_window:{start:archiveStart,end:new Date(Date.parse(start)-86400000).toISOString().slice(0,10),types:['EQ','FL','TC','DR','WF','VO'],complete},note:'Recent reports are selected by provider event-end date, not confirmed active incidents. Green is a GDACS impact classification, not local safety. Empty results never establish absence of hazards.'+(!complete?' Country search reached its 500-record cap; recent and historical coverage may be incomplete.':'')}};
  }
 }
-const chirpsSpec:SourceSpec={id:'chirps',name:'CHIRPS · ClimateSERV',url:'https://climateserv.servirglobal.net/develop-api',endpoint:'https://climateserv.servirglobal.net/api/submitDataRequest/',tier:2,family:'chirps-station-satellite-blend',methodology:'Daily CHIRPS area-mean rainfall over a 0.05° square around the selected point. Latest thirty usable calendar days within a ninety-day query ending ten days before retrieval; publication lag and missing granules remain explicit. Not a forecast or gauge reading.',temporal_kind:'observation',stale_after_minutes:43200,license:'UCSB CHIRPS / ClimateSERV provider terms; attribution required'};
+const chirpsSpec:SourceSpec={id:'chirps',name:'CHIRPS · ClimateSERV',url:'https://climateserv.servirglobal.net/develop-api',endpoint:'https://climateserv.servirglobal.net/api/submitDataRequest/',tier:2,family:'chirps-station-satellite-blend',methodology:'Daily CHIRPS area-mean rainfall over a 0.05° square around the selected point. Latest thirty usable calendar days within a 180-day query ending ten days before retrieval; publication lag and missing granules remain explicit. Not a forecast or gauge reading.',temporal_kind:'observation',stale_after_minutes:43200,license:'UCSB CHIRPS / ClimateSERV provider terms; attribution required'};
 export function chirpsWindow(now=Date.now()){const end=new Date(now-10*86400000).toISOString().slice(0,10),start=new Date(Date.parse(end)-29*86400000).toISOString().slice(0,10);return {start,end};}
 export function parseChirps(raw:any,window:{start:string;end:string}){
  if(!Array.isArray(raw?.data)||raw.data.length>31)throw new FeedError('INVALID_PAYLOAD','Missing or oversized CHIRPS granule collection');
@@ -47,10 +47,10 @@ export function parseChirps(raw:any,window:{start:string;end:string}){
  return {days,window,available_days:found.size,total_30d_mm:found.size===30?days.reduce((sum,d)=>sum+d.rain_mm!,0):null,available_sum_mm:[...found.values()].reduce((sum,v)=>sum+v,0),area:'0.05° square around reference coordinate',publication_time:null,note:'Archive window excludes the newest ten days. A partial sum is not a thirty-day total; source time is the latest data day, not publication time.'};
 }
 export function parseChirpsArchive(raw:any,queryWindow:{start:string;end:string},now=Date.now()){
- if(!Array.isArray(raw?.data)||raw.data.length>90)throw new FeedError('INVALID_PAYLOAD','Missing or oversized CHIRPS archive');
+ if(!Array.isArray(raw?.data)||raw.data.length>180)throw new FeedError('INVALID_PAYLOAD','Missing or oversized CHIRPS archive');
  const rows=raw.data;const dates=rows.map((r:any)=>{const m=typeof r.date==='string'?r.date.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/):null;if(!m)throw new FeedError('INVALID_PAYLOAD','Invalid CHIRPS archive date');const d=m[3]+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0');if(d<queryWindow.start||d>queryWindow.end)throw new FeedError('INVALID_PAYLOAD','Out-of-window CHIRPS archive day');return d;});
  const usable=rows.map((r:any,i:number)=>({r,date:dates[i]})).filter((x:any)=>typeof x.r.value?.avg==='number'&&x.r.value.avg>=0).sort((a:any,b:any)=>a.date.localeCompare(b.date));
- if(!usable.length)throw new FeedError('NO_COVERAGE','No published rainfall days returned in the ninety-day query');
+ if(!usable.length)throw new FeedError('NO_COVERAGE','No published rainfall days returned in the 180-day query');
  const end=usable.at(-1)!.date,start=new Date(Date.parse(end)-29*86400000).toISOString().slice(0,10);
  if(start<queryWindow.start)throw new FeedError('NO_COVERAGE','Insufficient archive lookback for a thirty-day calendar window');
  // Validate ALL returned dates/values before trimming, including duplicates and epoch disagreement.
@@ -62,7 +62,7 @@ export class ChirpsConnector extends BaseConnector<ReturnType<typeof parseChirps
  private jobs=new Map<string,{id:string;created:number}>();
  constructor(){super(chirpsSpec,{ttl:6*3600000,timeout:8_000,retries:0,threshold:5,cooldown:60_000});}
  protected async load(a:Record<string,unknown>){
-  const {lat,lon}=coordinates(a),window={end:chirpsWindow().end,start:new Date(Date.parse(chirpsWindow().end)-89*86400000).toISOString().slice(0,10)},key=JSON.stringify({lat,lon,window});let job=this.jobs.get(key);
+  const {lat,lon}=coordinates(a),window={end:chirpsWindow().end,start:new Date(Date.parse(chirpsWindow().end)-179*86400000).toISOString().slice(0,10)},key=JSON.stringify({lat,lon,window});let job=this.jobs.get(key);
   if(job&&Date.now()-job.created>3600000){this.jobs.delete(key);job=undefined;}
   if(!job){const fmt=(d:string)=>d.slice(5,7)+'/'+d.slice(8,10)+'/'+d.slice(0,4);const geometry={type:'Polygon',coordinates:[[[lon-.025,lat-.025],[lon+.025,lat-.025],[lon+.025,lat+.025],[lon-.025,lat+.025],[lon-.025,lat-.025]]]};
    const params=new URLSearchParams({datatype:'0',intervaltype:'0',operationtype:'5',begintime:fmt(window.start),endtime:fmt(window.end),geometry:JSON.stringify(geometry)});
@@ -79,3 +79,4 @@ export class ChirpsConnector extends BaseConnector<ReturnType<typeof parseChirps
  }
 }
 export const gdacs=new GdacsConnector(),chirps=new ChirpsConnector();
+

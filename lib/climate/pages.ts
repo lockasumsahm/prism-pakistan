@@ -1,6 +1,7 @@
 export const pageMetadata: Record<string, {title:string;description:string}> = {
  '/':{title:'Pakistan Climate Intelligence',description:'Traceable climate forecasts and environmental monitoring for Pakistan. Source provenance, reference-location coverage and explicit missing data.'},
  '/rivers':{title:'Official River Monitoring',description:'Explore PMD Flood Forecasting Division station reports, inflows, outflows, published thresholds and separately labelled forecasts.'},
+ '/compare':{title:'Compare district forecasts',description:'Compare seven days of rain, temperature and gust forecasts for up to four locations in Pakistan.'},
  '/forecast':{title:'Detailed District Forecast',description:'Inspect seven-day hourly rainfall, temperature, humidity, wind and gust forecasts with provenance, missing-data coverage and downloadable reports.'},
  '/map':{title:'Live Atlas',description:'Explore NASA flood composites, satellite imagery, past radar and point model evidence across the Pakistan monitoring rectangle. Missing pixels do not establish safety.'},
  '/dashboard':{title:'Forecast Analytics',description:'Compare rainfall, temperature and modelled river discharge across registered Pakistan reference locations.'},
@@ -28,3 +29,4 @@ export function renderPage(shell:string,path:string,origin:string){
  const title=htmlEscape(entry.title+' · PRISM'),description=htmlEscape(entry.description),canonical=htmlEscape(origin+path);
  return shell.replace(/<title>.*?<\/title>/,'<title>'+title+'</title>').replace(/<meta name="description"[^>]*>/,'<meta name="description" content="'+description+'">').replace('</head>','<link rel="canonical" href="'+canonical+'"><meta property="og:type" content="website"><meta property="og:title" content="'+title+'"><meta property="og:description" content="'+description+'"><meta property="og:url" content="'+canonical+'"><meta name="twitter:card" content="summary"></head>');
 }
+

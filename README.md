@@ -114,3 +114,9 @@ The location snapshot and forecast workspace show nearby airport observations se
 Upstream failures return explicit unavailable envelopes. Missing values stay null; stale station readings are flagged. River classifications apply to the named station and do not establish urban drainage conditions or route safety.
 
 Production verification found PMD returning HTTP 403 to the Vercel host. During this block, `ok` remains false and `data` remains null. The official directory and three reports retrieved during verification (Shahdara, Sukkur, Mangla Dam) are retained under `last_success` with their actual retrieval time. The UI prominently labels these as saved reports; it does not imply that they refresh or that other stations are available. Resolving automatic PMD access requires provider-authorized hosting/API access. No proxy or access-control bypass is used.
+
+### Forecast comparisons (0.8)
+
+[Compare places](https://prism-pakistan.vercel.app/compare?places=lahore,karachi,islamabad) supports two to four distinct registered points, shareable selection links and six metrics. Use GET /api/public/v1/compare?places=lahore,karachi with IDs from /api/public/v1/locations. Inspect available and each row's error before consuming values. All valid rows share one UTC start. The table displays rolling windows by their PKT start date. CSV uses UTC and retains missing cells, zeroes, source identifiers and retrieval times.
+
+NASA layer discovery now checks 180 days and can return individual layers. Imagery over 24 hours old carries an archive label. CHIRPS searches a 180-day period ending ten days before retrieval and reports the lag of its latest usable 30-day window. Both archives may lag significantly. PMD access varies by hosting instance. Check current status in /ops.

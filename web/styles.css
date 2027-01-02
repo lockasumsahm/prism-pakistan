@@ -54,3 +54,30 @@ body{background:#fafbf8}main{max-width:1640px;padding-top:44px}.topbar{backgroun
 /* Independent observations and official river reports */
 .observation-card{padding:22px;border:1px solid var(--border,#dfe7ec);border-radius:12px;background:#f5f8fb;margin:18px 0}.observation-card.rain-observed{background:#eaf5fa;border-color:#88b7ce}.observation-heading{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}.observation-card h3{font-size:22px;margin:16px 0 8px}.observation-card p{font-size:13px;line-height:1.7}.observation-reading{display:flex;gap:14px;align-items:center;margin:16px 0}.observation-reading strong{font-size:26px}.observation-reading span{font-size:12px}.observation-card pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;padding:12px;background:#fff}.observation-card a,.official-station>a{font-size:12px}.table-scroll{overflow-x:auto}details summary{cursor:pointer;padding:16px 0;font-size:13px}.river-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.river-monitor{padding:24px}.river-monitor .toolbar{flex-wrap:wrap;border-bottom:1px solid #e1e8ee;padding-bottom:20px}.river-monitor select{padding:12px;max-width:100%;background:white;border:1px solid #ccd8e0;border-radius:8px}.station-reading-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:30px 0}.station-reading-grid strong{display:block;font-size:36px;margin-top:10px}.station-reading-grid strong small{font-size:13px;font-weight:400}.station-reading-grid p{font-size:16px}.official-station h2{font-size:28px}.official-station h2 small{font-size:16px;color:#677f8d}.station-outlook{background:#f3f6f9;border-left:3px solid #6194b6;padding:20px;margin:22px 0}.chart-caption{display:flex;justify-content:space-between;font-size:12px}.river-entry{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:24px;margin-top:22px}.river-entry>div{flex:1;min-width:200px}.river-entry p{font-size:13px;line-height:1.6}.river-entry h3{margin:10px 0}.official-station .chart{width:100%;height:auto}.river-monitor table{width:100%}
 @media(max-width:650px){.station-reading-grid{grid-template-columns:1fr;gap:12px}.station-reading-grid strong{font-size:30px}.observation-reading{align-items:flex-start;flex-direction:column}.river-monitor{padding:16px}.official-station .panel-header{flex-wrap:wrap;gap:16px}.river-tabs .button{font-size:12px;padding:9px}.observation-card{padding:16px}}
+
+.sidebar{overflow-y:auto}
+.sidebar nav,.sidebar-bottom,.brand,.workspace{flex-shrink:0}
+.cmp,.cmp-body,.cmp-report{min-width:0;max-width:100%}
+.cmp-picker,.cmp-head,.cmp-actions,.cmp-key{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.cmp-picker{margin:24px 0 16px;align-items:end}
+.cmp-picker label{flex:1 1 155px;min-width:0;position:relative;color:var(--accent);font-weight:600}
+.cmp select{border:1px solid #baccc5;border-radius:8px;background:white;color:var(--ink);padding:10px;min-height:44px;max-width:100%}
+.cmp-picker select{display:block;width:100%;margin-top:9px;border-left:4px solid var(--accent)}
+.cmp-picker label button{position:absolute;right:0;top:-6px;background:transparent;border:0;font-size:20px;color:#46594d;min-width:32px}
+.cmp-report{padding:clamp(14px,2.7vw,34px)}
+.cmp-head{justify-content:space-between}
+.cmp-head small{font:11px var(--mono);letter-spacing:1px;color:#49665d}
+.cmp-head h2{font:normal 28px var(--serif);margin:8px 0 0}
+.cmp-report p,.cmp-report details{color:#496059;line-height:1.6;font-size:13px}
+.cmp-key{margin:25px 0 12px}
+.cmp-key a{color:var(--accent);font-weight:600}
+.cmp-key a:before{content:'';display:inline-block;background:var(--accent);width:10px;height:10px;border-radius:3px;margin-right:6px}
+.cmp-plot{display:flex;background:linear-gradient(#f4f8f7,white);padding:14px 0 22px}
+.cmp-day{width:14.285%;text-align:center;font:clamp(10px,1vw,13px) var(--mono)}
+.cmp-day svg{display:block;width:100%;height:auto;max-height:240px}
+.cmp-report table{width:100%;font:13px var(--mono);min-width:540px}
+.cmp-report th,.cmp-report td{padding:14px 8px;text-align:right;white-space:nowrap}
+.cmp-report tr>:first-child{text-align:left;background:white;position:sticky;left:0}
+.cmp-report details{margin-top:24px;border-top:1px solid var(--line);padding-top:15px}
+.cmp-report summary{cursor:pointer}
+@media(max-width:600px){.cmp-picker label{flex-basis:42%}.cmp-day strong{display:block;margin:auto;width:3ch}.cmp-actions>*{width:100%;justify-content:center}.cmp-plot{padding:14px 0}}

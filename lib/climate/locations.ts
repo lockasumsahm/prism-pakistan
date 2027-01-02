@@ -1,8 +1,8 @@
 import { districts } from './districts.ts';
 export const referenceLocations = [
 { slug: 'karachi', name: 'Karachi', province: 'Sindh', lat: 24.8607, lon: 67.0011, profile: 'Urban & coastal' },
-{ slug: 'lahore', name: 'Lahore', province: 'Punjab', lat: 31.5204, lon: 74.3587, profile: 'Urban & coastal' },
-{ slug: 'islamabad', name: 'Islamabad', province: 'ICT', lat: 33.6844, lon: 73.0479, profile: 'Urban & coastal' },
+{ slug: 'lahore', name: 'Lahore', province: 'Punjab', lat: 31.5204, lon: 74.3587, profile: 'Urban & inland' },
+{ slug: 'islamabad', name: 'Islamabad', province: 'ICT', lat: 33.6844, lon: 73.0479, profile: 'Urban & inland' },
 { slug: 'peshawar', name: 'Peshawar', province: 'Khyber Pakhtunkhwa', lat: 34.0151, lon: 71.5249, profile: 'Riverine' },
 { slug: 'quetta', name: 'Quetta', province: 'Balochistan', lat: 30.1798, lon: 66.9750, profile: 'Arid & flash basin' },
 { slug: 'sukkur', name: 'Sukkur', province: 'Sindh', lat: 27.7052, lon: 68.8574, profile: 'Riverine' },
@@ -23,3 +23,4 @@ export function namedLocations(message:string){
  const matches=locations.flatMap(location=>[...new Set([location.name,location.slug.replaceAll('-',' ')])].flatMap(name=>{const regex=new RegExp('\\b'+escape(name)+'\\b','ig');return [...message.matchAll(regex)].map(m=>({location,start:m.index!,end:m.index!+m[0].length}));}));
  return locations.filter(location=>matches.some(m=>m.location.slug===location.slug&&!matches.some(other=>other.location.slug!==m.location.slug&&other.start<=m.start&&other.end>=m.end&&(other.end-other.start>m.end-m.start))));
 }
+
